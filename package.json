@@ -46,6 +46,7 @@
     "**/*": "prettier --write --ignore-unknown"
   },
   "dependencies": {
-    "country-list": "^2.4.1"
+    "country-list": "^2.4.1",
+    "postal-codes-js": "^2.5.2"
   }
 }

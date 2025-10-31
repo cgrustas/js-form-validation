@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="./styles/reset.css" />
     <link rel="stylesheet" href="./styles/styles.css" />
-    <script src="./index.js" defer></script>
+    <script type="module" src="./index.js"></script>
     <title>JavaScript Form Validation</title>
   </head>
   <body>
@@ -17,6 +17,10 @@
       <div>
         <label for="country-select">Country</label>
         <select name="countries" id="country-select"></select>
+      </div>
+      <div>
+        <label for="postal-code">Postal Code</label>
+        <input type="text" id="postal-code" name="postal-code" />
       </div>
     </form>
   </body>
