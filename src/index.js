@@ -1,3 +1,5 @@
+import "./styles/reset.css";
+import "./styles/styles.css";
 import { getNames, getCode } from "country-list";
 import postalCodes from "postal-codes-js";
 
@@ -6,6 +8,7 @@ const countrySelect = document.getElementById("country-select");
 const postalCodeField = document.getElementById("postal-code");
 const passwordField = document.getElementById("password");
 const confirmPasswordField = document.getElementById("confirm-password");
+const form = document.querySelector("form");
 
 /**
  * Initializes form elements and their accompanying validators for a form that collects
@@ -43,6 +46,7 @@ function attachValidationListeners() {
   postalCodeField.addEventListener("input", checkPostalCode);
   passwordField.addEventListener("input", checkPassword);
   confirmPasswordField.addEventListener("input", checkConfirmPassword);
+  form.addEventListener("submit", (e) => handleFormSubmission(e));
 }
 
 /**
@@ -118,5 +122,19 @@ function checkConfirmPassword() {
     confirmPasswordField.reportValidity();
   } else {
     confirmPasswordField.setCustomValidity("");
+  }
+}
+
+/**
+ * Handles the form submission.
+ * Clears the form if all form controls are valid.
+ * Prevents submission if an invalid form control exists.
+ */
+function handleFormSubmission(event) {
+  event.preventDefault();
+  if (!form.checkValidity()) {
+    form.reportValidity();
+  } else {
+    form.reset();
   }
 }
