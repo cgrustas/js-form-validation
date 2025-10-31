@@ -1,0 +1,45 @@
+body {
+  display: flex;
+  margin: 2rem;
+  justify-content: center;
+}
+
+form {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+
+form > div {
+  display: contents;
+}
+
+label {
+  justify-self: end;
+}
+
+button,
+input,
+select {
+  border: 1px solid grey;
+  background: none;
+  border-radius: 4px;
+  padding: 2px 4px;
+}
+
+input:valid,
+select:valid {
+  border-color: rgb(175, 225, 175);
+  background-color: rgba(175, 225, 175, 0.3);
+}
+
+input:user-invalid,
+select:user-invalid {
+  border-color: rgb(220, 50, 50);
+  background-color: rgba(220, 50, 50, 0.3);
+}
+
+button#submit-form {
+  grid-column: 1 / -1;
+}
