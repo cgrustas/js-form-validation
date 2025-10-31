@@ -4,6 +4,8 @@ import postalCodes from "postal-codes-js";
 const emailField = document.getElementById("email");
 const countrySelect = document.getElementById("country-select");
 const postalCodeField = document.getElementById("postal-code");
+const passwordField = document.getElementById("password");
+const confirmPasswordField = document.getElementById("confirm-password");
 
 /**
  * Initializes form elements and their accompanying validators for a form that collects
@@ -39,6 +41,8 @@ function attachValidationListeners() {
   emailField.addEventListener("input", checkEmail);
   countrySelect.addEventListener("change", checkPostalCode);
   postalCodeField.addEventListener("input", checkPostalCode);
+  passwordField.addEventListener("input", checkPassword);
+  confirmPasswordField.addEventListener("input", checkConfirmPassword);
 }
 
 /**
@@ -56,8 +60,10 @@ function checkEmail() {
 
 /**
  * Validates the user's postal code input.
- * Raises error messages to the guide the user on invalid inputs.
- * @param {string} countryName - the country selected by the user
+ * Reports error messages to the guide the user on invalid inputs.
+ * A postal code is valid if:
+ *  - the user selects a country from the country select
+ *  - the postal code matches the country-specific postal code guidelines
  */
 function checkPostalCode() {
   const countryName = countrySelect.value;
@@ -81,5 +87,36 @@ function checkPostalCode() {
     return;
   } else {
     postalCodeField.setCustomValidity("");
+  }
+}
+
+/**
+ * Validates the user's password input.
+ * Reports error messages to the guide the user on invalid inputs.
+ * A valid password is between 8 and 16 characters (inclusive).
+ */
+function checkPassword() {
+  if (passwordField.validity.tooShort) {
+    passwordField.setCustomValidity("Password must be at least 8 characters");
+    passwordField.reportValidity();
+  } else if (passwordField.validity.tooLong) {
+    passwordField.setCustomValidity("Password must no more than 16 characters");
+    passwordField.reportValidity();
+  } else {
+    passwordField.setCustomValidity("");
+  }
+}
+
+/**
+ * Validates the user's 'confirm password' input.
+ * Reports error messages to the guide the user on invalid inputs.
+ * A confirm password is valid if it matches the valid password.
+ */
+function checkConfirmPassword() {
+  if (confirmPasswordField.value !== passwordField.value) {
+    confirmPasswordField.setCustomValidity("Passwords don't match");
+    confirmPasswordField.reportValidity();
+  } else {
+    confirmPasswordField.setCustomValidity("");
   }
 }

@@ -12,15 +12,37 @@
     <form novalidate>
       <div>
         <label for="email">Email</label>
-        <input type="email" id="email" name="email" />
+        <input type="email" id="email" name="email" required />
       </div>
       <div>
         <label for="country-select">Country</label>
-        <select name="countries" id="country-select"></select>
+        <select name="countries" id="country-select" required></select>
       </div>
       <div>
         <label for="postal-code">Postal Code</label>
-        <input type="text" id="postal-code" name="postal-code" />
+        <input type="text" id="postal-code" name="postal-code" required />
+      </div>
+      <div>
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          minlength="8"
+          maxlength="16"
+          required
+        />
+      </div>
+      <div>
+        <label for="confirm-password"></label>
+        <input
+          type="password"
+          id="confirm-password"
+          name="confirm-password"
+          minlength="8"
+          maxlength="16"
+          required
+        />
       </div>
     </form>
   </body>
