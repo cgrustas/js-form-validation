@@ -1,6 +1,7 @@
 import { getNames, getCode } from "country-list";
 import postalCodes from "postal-codes-js";
 
+const emailField = document.getElementById("email");
 const countrySelect = document.getElementById("country-select");
 const postalCodeField = document.getElementById("postal-code");
 
@@ -35,15 +36,27 @@ function populateCountrySelect() {
  * Activates live inline validation to inform the user whether a field is valid
  */
 function attachValidationListeners() {
+  emailField.addEventListener("input", checkEmail);
   countrySelect.addEventListener("change", checkPostalCode);
   postalCodeField.addEventListener("input", checkPostalCode);
 }
 
 /**
- * Checks the validity of the user's postal code input
- *  - If a country has not been selected, it raises an error message to the user, saying that you must
- *    select a country before filling out the postal code
- *  - Else if the postal code is incorrect, it indicates that the postal code is invalid for the selected country
+ * Validates the user's email input.
+ * If
+ */
+function checkEmail() {
+  if (emailField.validity.typeMismatch) {
+    emailField.setCustomValidity("Please enter a valid email address");
+    emailField.reportValidity();
+  } else {
+    emailField.setCustomValidity("");
+  }
+}
+
+/**
+ * Validates the user's postal code input.
+ * Raises error messages to the guide the user on invalid inputs.
  * @param {string} countryName - the country selected by the user
  */
 function checkPostalCode() {
